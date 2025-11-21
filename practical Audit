@@ -1,0 +1,85 @@
+
+# Import necessary libraries
+import pandas as pd
+from aif360.datasets import StandardDataset
+from aif360.metrics import BinaryLabelDatasetMetric
+from aif360.algorithms.preprocessing import Reweighing
+from aif360.metrics import ClassificationMetric
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+import matplotlib.pyplot as plt
+
+# Load the COMPAS dataset (propublica's version)
+df = pd.read_csv('compas-scores-two-years.csv')
+df = df[
+    (df["days_b_screening_arrest"].between(-30, 30))
+    & (df["is_recid"] != -1)
+    & (df["c_charge_degree"] != "O")
+    & (df["score_text"] != "N/A")
+]
+df = df[df["race"].isin(["African-American", "Caucasian"])]
+
+# Create a StandardDataset for AIF360
+dataset = StandardDataset(df, label_name='two_year_recid', 
+                          favorable_classes=[0], 
+                          protected_attribute_names=['race'], 
+                          privileged_classes=[['Caucasian']])
+
+# 1. Calculate initial bias metrics
+metric_orig = BinaryLabelDatasetMetric(dataset, 
+                                       unprivileged_groups=[{'race': 1}], # Non-Caucasian
+                                       privileged_groups=[{'race': 0}]) # Caucasian
+
+print("Disparate Impact (African American / Caucasian):", metric_orig.disparate_impact())
+print("Statistical Parity Difference:", metric_orig.statistical_parity_difference())
+
+# 2. Train a simple classifier (e.g., Logistic Regression) and get predictions
+X_train, X_test, y_train, y_test = train_test_split(
+    dataset.features,
+    dataset.labels.ravel(),
+    test_size=0.3,
+    random_state=42,
+    stratify=dataset.labels
+)
+
+clf = LogisticRegression(
+    solver='lbfgs',
+    max_iter=1000,
+    class_weight='balanced'
+)
+clf.fit(X_train, y_train)
+predictions = clf.predict(dataset.features).reshape(-1, 1)
+
+# 3. Calculate performance metrics by group
+classified_dataset = dataset.copy()
+classified_dataset.labels = predictions # your model's predictions
+
+metric_class = ClassificationMetric(dataset, classified_dataset,
+                                    unprivileged_groups=[{'race': 1}],
+                                    privileged_groups=[{'race': 0}])
+
+print("False Positive Rate Difference (African American - Caucasian):", metric_class.false_positive_rate_difference())
+print("False Negative Rate Difference:", metric_class.false_negative_rate_difference())
+
+# 4. Apply a bias mitigation technique (Reweighing)
+RW = Reweighing(unprivileged_groups=[{'race': 1}],
+                privileged_groups=[{'race': 0}])
+dataset_transf = RW.fit_transform(dataset)
+
+# 5. Re-train the model on the transformed dataset and re-evaluate metrics
+# ... (code to train and predict on dataset_transf)
+# ... (code to calculate and print new fairness metrics)
+
+# 6. Visualization
+fig, ax = plt.subplots()
+groups = ['Caucasian', 'African American']
+fpr_rates = [
+    metric_class.false_positive_rate(privileged=True), 
+    metric_class.false_positive_rate(privileged=False)
+]
+ax.bar(groups, fpr_rates, color=['blue', 'red'])
+ax.set_ylabel('False Positive Rate')
+ax.set_title('Disparity in False Positive Rates by Race')
+plt.tight_layout()
+plt.savefig('fpr_disparity.png', dpi=150)
+plt.close()

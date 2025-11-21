@@ -1,0 +1,26 @@
+
+Core Concept Definitions
+
+Q1: Algorithmic Bias
+- Definition: Systematic, repeatable errors in AI systems that yield unfair outcomes by privileging or disadvantaging particular user groups due to flawed assumptions or data.
+- Example 1 – Training Data Bias: A hiring model trained on male-dominated resumes learns to reward male-associated signals and penalize resumes mentioning terms like “women’s chess club captain” or graduating from historically female colleges.
+- Example 2 – Model Design Bias: A credit scoring system that relies on zip code as a proxy for stability inherits the effects of redlining, disproportionately rejecting applicants from minority neighborhoods despite equivalent qualifications.
+
+Q2: Transparency vs. Explainability
+- Transparency addresses whether stakeholders can inspect how an AI system is built and operates (data sources, algorithms, architecture).
+- Explainability focuses on communicating why a specific output occurred for a specific case.
+- Importance: Transparency fosters trust and regulatory oversight, while explainability provides accountability so users can contest or understand consequential decisions (e.g., loan denials, medical diagnoses).
+
+Q3: GDPR Impacts on EU AI Development
+- Lawful Basis: Personal data used in AI must rest on a valid legal ground such as consent or legitimate interest.
+- Purpose Limitation: Data gathered for one reason cannot be repurposed for AI training without renewed consent.
+- Data Minimization: Systems may only collect data strictly necessary for the stated purpose, discouraging broad data hoarding.
+- Right to Explanation: Individuals affected by automated decisions can demand meaningful human review and an explanation.
+- Right to Erasure: Users can request deletion of their data, challenging developers to remove or retrain models accordingly and motivating privacy-by-design approaches like federated learning or synthetic data.
+
+Ethical Principles Matching
+- A) Justice: Fair distribution of AI benefits and risks.
+- B) Non-maleficence: Ensuring AI does not harm individuals or society.
+- C) Autonomy: Respecting users’ rights to control their data and decisions.
+- D) Sustainability: Designing AI to be environmentally friendly.
+

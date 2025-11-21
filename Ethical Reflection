@@ -1,0 +1,38 @@
+Ethical Reflection (5%)
+
+Personal Project Context
+I am designing an AI-powered patient intake assistant that triages routine clinic inquiries while flagging urgent needs for human staff. The system would ingest appointment requests, brief symptom descriptions, and insurance information to route cases, schedule slots, and escalate emergencies.
+
+Ensuring Alignment With Ethical AI Principles
+- Purpose clarity and consent: Every patient interaction begins with a plain-language disclosure explaining what the assistant does, what data it captures, and how clinicians supervise it. Patients can opt out and default to human staff without penalty.
+- Data governance and security: Intake transcripts remain encrypted in transit and at rest, follow strict retention windows, and undergo periodic access audits. Any third-party API agreements include contractual limits on secondary use.
+- Fairness and bias monitoring: I will build synthetic, demographically balanced evaluation sets and review key metrics (false negatives on urgent cues, misclassification of dialects, etc.) monthly. When disparities exceed preset thresholds, we retrain with targeted data augmentation and document the change.
+- Human-in-the-loop safeguards: High-risk classifications (e.g., potential stroke symptoms) trigger automatic human review before any decisions, and every action is logged for accountability.
+- Transparency and explainability: The assistant stores rationale snippets (keywords detected, guideline references) so clinicians can verify why a case was routed. Patients receive a summary of the assistant’s action and appeal channels.
+- Sustainability: Workloads run on cloud regions with published carbon accounting, and model checkpoints are right-sized to minimize unnecessary compute.
+
+Bonus Task (10%) – Ethical AI Guideline for Healthcare
+
+Scope and Purpose
+This one-page policy establishes mandatory practices for teams building or deploying AI systems that affect patient diagnosis, treatment, or operations across our healthcare network.
+
+1. Patient Consent Protocols
+- Explicit informed consent: Prior to data collection or AI-driven interventions, patients must receive concise notices covering purpose, data categories, storage duration, and escalation paths. Consent must be recorded and revocable at any time.
+- Tiered data use: Primary clinical care, secondary research, and improvement uses require distinct consent toggles. De-identified data may be used for research only after an expert panel confirms re-identification risk < 0.09.
+- Emergency override: In life-threatening contexts, clinicians may override consent only to prevent imminent harm and must document rationale within 24 hours.
+
+2. Bias Mitigation Strategies
+- Representative data curation: Training datasets must reflect patient diversity across age, gender, race/ethnicity, socioeconomic status, and comorbidities. Data gaps require targeted collection or synthetic augmentation validated by domain experts.
+- Continuous fairness audits: Pre-deployment and quarterly thereafter, calculate performance disparities (TPR, FPR, calibration) across protected groups. Any metric deviation beyond ±5 percentage points triggers root-cause analysis and remediation.
+- Governance review: A cross-functional ethics board must sign off on mitigation plans, ensuring changes do not degrade clinical safety.
+
+3. Transparency Requirements
+- Documentation: Each AI system needs a model card detailing purpose, data provenance, intended users, limitations, and known failure modes. Update documentation with every material model revision.
+- Decision traceability: Systems must log input features, intermediate reasoning (where technically feasible), and final recommendations in an auditable format accessible to clinicians and regulators.
+- Patient communication: When AI influences a clinical decision, patients are informed of the AI’s role, provided with a plain-language explanation of key factors, and offered a path to request human reevaluation.
+
+4. Accountability and Oversight
+- Human final authority: Clinicians retain ultimate responsibility for diagnoses and treatments; AI outputs serve as decision support, not autonomous directives.
+- Incident response: Suspected harms or malfunctions must be reported within 48 hours to the safety office, which coordinates investigation, notification, and corrective action.
+- Compliance audits: Annual external audits verify adherence to privacy law, medical device regulations, and this policy, with findings reported to the executive board.
+

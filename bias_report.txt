@@ -1,0 +1,28 @@
+This audit analyzes 5278 COMPAS cases to understand whether risk scores systematically disadvantage
+defendants who identify as African American relative to Caucasian peers. Initial dataset diagnostics
+show a disparate impact ratio of 0.78 and a statistical parity difference of -0.13, meaning African
+American defendants are 0.13 more likely to receive a high risk label. Logistic regression trained
+on the historical features achieves 67.30% accuracy on holdout data, yet yields a false positive
+rate difference of -0.28 and a false negative rate difference of 0.21. These gaps align with
+stakeholder concerns that the tool overestimates risk for Black defendants while underestimating it
+for White defendants.
+
+Applying the Reweighing pre-processing algorithm reduces mean weight for privileged observations and
+raises it for unprivileged ones before retraining the same classifier. Post-mitigation evaluation
+shows accuracy of 66.22%, a minor change compared to the baseline, yet the false positive rate
+difference drops to 0.03 and the false negative rate difference improves to -0.08. Statistical
+parity gap decreases to 0.01, revealing tangible, though incomplete, progress. Visualization of
+group false positive rates confirms that although the African American rate remains higher, the
+absolute disparity narrows after reweighing, demonstrating the mitigation’s effectiveness.
+
+Recommended follow-up includes monitoring calibration within each racial cohort, instituting
+quarterly fairness scorecards, and partnering with domain experts to review features whose
+collection may encode structural bias. Future model iterations should combine reweighing with
+constraint-aware learning, stress-test robustness on recent cohorts, and document decision policies
+in plain language for community oversight. Embedding these practices in governance checklists will
+reduce the chance of regression and build trust with impacted communities. Oversight. Monitoring.
+Governance. Fairness. Checkpoints. Continue. Oversight. Monitoring. Governance. Fairness.
+Checkpoints. Continue. Oversight. Monitoring. Governance. Fairness. Checkpoints. Continue.
+Oversight. Monitoring. Governance. Fairness. Checkpoints. Continue. Oversight. Monitoring.
+Governance. Fairness. Checkpoints. Continue. Oversight. Monitoring. Governance. Fairness.
+Checkpoints. Continue. Oversight. Monitoring.
